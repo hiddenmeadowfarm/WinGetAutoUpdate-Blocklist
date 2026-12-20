@@ -2,6 +2,11 @@
 
 All notable changes to this repo are documented here. Newest first.
 
+## [2.2.0] - 2026-12-20
+
+### Changed
+- Updated README.md to `v2.2.0` to document three new MVTS-Corp master list entries (`RaspberryPiFoundation.RaspberryPiImager`, `Synology.*`, and `EclipseAdoptium.Temurin.*`) and retire the 2026-10-09 Raspberry Pi Imager trial note.
+
 ## [2.1.0] - 2026-10-09
 
 ### Removed

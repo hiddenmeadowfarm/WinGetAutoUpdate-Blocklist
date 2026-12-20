@@ -1,4 +1,4 @@
-README.md v2.1.0 (Last Rev: 2026-10-09)
+README.md v2.2.0 (Last Rev: 2026-12-20)
 
 # WinGetAutoUpdate-Blocklist (Hidden Meadow Farm)
 
@@ -36,13 +36,16 @@ Every entry is here because WAU auto-updating it caused a problem. Reasons for m
 | `Microsoft.AdministrativeTemplates` | Master | Same as Maintenance Service: repeated failed updates and log noise. |
 | `Mozilla.VPN` | Master | Not yet recorded. |
 | `Mobatek.MobaXterm` | Master | Licensing. WAU installed the Home edition over Professional, downgrading the license. Updated manually a few times a year. |
+| `RaspberryPiFoundation.RaspberryPiImager` | Master | WinGet reports the installed version with a leading `v` (for example `v2.1.0`) while the manifest uses `2.1.0`. WAU's `Confirm-Installation` check fails on the prefix mismatch, causing repeated install retries and false update-failure alerts. |
+| `Synology.*` | Master | Synology applications have their own built-in updater and conflict with WinGet updates (for example MSI error 1603 on `Synology.DriveClient` when upgrading over an exe-installed build). |
+| `EclipseAdoptium.Temurin.*` | Master | Patch releases install side-by-side and report a different installed version format than the WinGet manifest (for example `11.0.33.10001` versus `11.0.33.101`). WAU's `Confirm-Installation` check fails on the mismatch, causing repeated install retries and false update-failure alerts. |
 | `Valve.Steam` | HMF | Forced a client update while gaming, ending sessions and causing other issues. |
 | `EpicGames.EpicGamesLauncher` | HMF | Same as Steam. |
 | `Mojang.MinecraftLauncher` | HMF | Same as Steam. |
 | `OBSProject.OBSStudio` | HMF | Each update reset the app's configuration, requiring full setup from scratch. |
 | `Bambulab.Bambustudio` | HMF | Same as OBS Studio. |
 
-Removed on 2026-10-09: `RaspberryPiFoundation.RaspberryPiImager`, as a trial to see whether auto-updating it causes any issue. If it does, add it back to `custom_blocklist.txt` with the reason.
+Note: `RaspberryPiFoundation.RaspberryPiImager` was removed from `custom_blocklist.txt` on 2026-10-09 as a trial; after the 2026-12-19 failure confirmed the version-prefix mismatch bug, it was added to the MVTS-Corp master list on 2026-12-20.
 
 Known wildcard side effects (master list): `Microsoft.Edge*` also blocks `Microsoft.EdgeWebView2Runtime` and `Microsoft.EdgeDriver`; `Google.Chrome*` also blocks `Google.ChromeRemoteDesktopHost`. Raised with MVTS-Corp.
 
