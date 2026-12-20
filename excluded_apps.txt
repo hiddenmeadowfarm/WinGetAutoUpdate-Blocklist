@@ -8,6 +8,7 @@ Microsoft.AdministrativeTemplates
 Google.Chrome*
 RaspberryPiFoundation.RaspberryPiImager
 Synology.*
+EclipseAdoptium.Temurin.*
 Valve.Steam
 EpicGames.EpicGamesLauncher
 Mojang.MinecraftLauncher
