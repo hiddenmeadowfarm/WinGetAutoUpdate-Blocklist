@@ -2,6 +2,11 @@
 
 All notable changes to this repo are documented here. Newest first.
 
+## [2.4.0] - 2026-12-22
+
+### Changed
+- Updated README.md to `v2.4.0` to reflect the trial removal of `Mozilla.Thunderbird` and `Mozilla.VPN` from the MVTS-Corp master list and confirm the `Mozilla.MaintenanceService` reason.
+
 ## [2.3.0] - 2026-12-22
 
 ### Changed

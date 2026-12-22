@@ -1,4 +1,4 @@
-README.md v2.3.0 (Last Rev: 2026-12-22)
+README.md v2.4.0 (Last Rev: 2026-12-22)
 
 # WinGetAutoUpdate-Blocklist (Hidden Meadow Farm)
 
@@ -31,10 +31,8 @@ Every entry is here because WAU auto-updating it caused a problem. Reasons for m
 | `Microsoft.Edge*` | Master | Updated by other means (Active Directory, Microsoft 365, RMM). |
 | `Mozilla.Firefox*` | Master | Updated by other means (Active Directory, RMM). |
 | `Google.Chrome*` | Master | Updated by other means (Active Directory, RMM). |
-| `Mozilla.Thunderbird` | Master | Unknown. Possibly user workflow disruption. |
-| `Mozilla.MaintenanceService` | Master | WAU repeatedly tried and failed to update it, creating log noise (from memory, unconfirmed). It has no package in the winget source today. |
+| `Mozilla.MaintenanceService` | Master | WAU failed trying to update it (`143.0.4` to `149.0.2rc1` confirmed in `2026-04-15` `updates.log`), creating log noise. It has no package in the winget source today. |
 | `Microsoft.AdministrativeTemplates` | Master | Same as Maintenance Service: repeated failed updates and log noise. |
-| `Mozilla.VPN` | Master | Not yet recorded. |
 | `Mobatek.MobaXterm` | Master | Licensing. WAU installed the Home edition over Professional, downgrading the license. Updated manually a few times a year. |
 | `RaspberryPiFoundation.RaspberryPiImager` | Master | WinGet reports the installed version with a leading `v` (for example `v2.1.0`) while the manifest uses `2.1.0`. WAU's `Confirm-Installation` check fails on the prefix mismatch, causing repeated install retries and false update-failure alerts. |
 | `Synology.*` | Master | Synology applications have their own built-in updater and conflict with WinGet updates (for example MSI error 1603 on `Synology.DriveClient` when upgrading over an exe-installed build). |
@@ -47,6 +45,8 @@ Every entry is here because WAU auto-updating it caused a problem. Reasons for m
 | `Bambulab.Bambustudio` | HMF | Same as OBS Studio. |
 
 Note: `RaspberryPiFoundation.RaspberryPiImager` was removed from `custom_blocklist.txt` on 2026-10-09 as a trial; after the 2026-12-19 failure confirmed the version-prefix mismatch bug, it was added to the MVTS-Corp master list on 2026-12-20.
+
+Removed from master on 2026-12-22: `Mozilla.Thunderbird` and `Mozilla.VPN`, as a trial because no original reason was recorded.
 
 Known wildcard side effects (master list): `Microsoft.Edge*` also blocks `Microsoft.EdgeWebView2Runtime` and `Microsoft.EdgeDriver`; `Google.Chrome*` also blocks `Google.ChromeRemoteDesktopHost`. Raised with MVTS-Corp.
 
