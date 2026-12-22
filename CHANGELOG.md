@@ -2,6 +2,11 @@
 
 All notable changes to this repo are documented here. Newest first.
 
+## [2.3.0] - 2026-12-22
+
+### Changed
+- Updated README.md to `v2.3.0` to document `AgileBits.1Password` added to the MVTS-Corp master list.
+
 ## [2.2.0] - 2026-12-20
 
 ### Changed
